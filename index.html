@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#120b12">
+  <title>A Secret For You ❤️</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="login-page">
+  <div class="stars" aria-hidden="true"></div>
+  <main class="login-card">
+    <div class="lock">♡</div>
+    <p class="eyebrow">PRIVATE · JUST FOR YOU</p>
+    <h1>There is a little surprise<br>waiting for you</h1>
+    <p class="login-copy">هذه الصفحة الصغيرة صنعت بحبّ، خصيصاً لكِ يا داليا.</p>
+    <form id="loginForm">
+      <label for="password">كلمة المرور السرية</label>
+      <input id="password" name="password" type="password" placeholder="أدخلي كلمة المرور" autocomplete="current-password" required>
+      <button class="primary" type="submit">افتحي المفاجأة ♡</button>
+      <p id="error" class="error" role="alert"></p>
+    </form>
+    <small>Only you know the way in ♥</small>
+  </main>
+  <script>
+    const form = document.getElementById('loginForm');
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const error = document.getElementById('error');
+      const button = form.querySelector('button');
+      error.textContent = '';
+      button.disabled = true;
+      button.textContent = 'لحظة صغيرة…';
+      try {
+        const response = await fetch('/login', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({password: document.getElementById('password').value})
+        });
+        if (response.ok) location.replace('/surprise.html');
+        else error.textContent = 'كلمة المرور غير صحيحة، حاولي مرة أخرى ❤️';
+      } catch {
+        error.textContent = 'تعذّر الاتصال. تحققي من الإنترنت وحاولي مجدداً.';
+      } finally {
+        button.disabled = false;
+        button.textContent = 'افتحي المفاجأة ♡';
+      }
+    });
+  </script>
+</body>
+</html>

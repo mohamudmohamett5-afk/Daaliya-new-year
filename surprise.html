@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#120b12">
+  <title>For My Wife ❤️</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="home">
+  <div class="stars" aria-hidden="true"></div>
+  <main class="letter-wrap">
+    <div class="eyebrow">A LITTLE SURPRISE FOR YOU</div>
+    <div class="hero-heart" aria-hidden="true">♡</div>
+    <p class="to">إلى زوجتي المستقبلية، داليا</p>
+    <h1>Happy New Year <span>2027</span></h1>
+    <p class="subtitle">عام جديد… وحبّي لكِ يكبر مع كل عام.</p>
+
+    <section class="photo-frame" aria-label="صورتك المفضلة">
+      <img id="couplePhoto" src="/assets/your-photo.jpg" alt="صورة مميزة لنا"
+           onerror="this.style.display='none';document.getElementById('photoFallback').style.display='grid'">
+      <div id="photoFallback" class="photo-fallback">
+        <span>♡</span>
+        <small>ضع صورتكما في مجلد assets باسم<br><b>your-photo.jpg</b></small>
+      </div>
+    </section>
+
+    <button id="openLetter" class="primary">افتحي رسالتك يا <span>My Wife</span> ♡</button>
+
+    <section id="letter" class="letter hidden">
+      <div class="divider"><span>♥</span></div>
+      <p class="salutation">إلى نصف قلبي الآخر ❤️</p>
+      <p>مع بداية عام جديد، أحمد الله كثيراً لأنه رزقني بكِ، وجعلكِ جزءاً جميلاً من حياتي، ونصيبي الحلو، ونصفي الثاني الذي اكتمل به قلبي.</p>
+      <p>أريدكِ أن تعلمي أنكِ لي اليوم، وغداً، وللأبد، وللعمر كله. وأتمنى أن تكوني معي في كل عام قادم، وأن نكتب معاً حكايات وأعواماً لا تنتهي.</p>
+      <p>هذه أول سنة جديدة لنا، وأتمنى ألا تكون الأخيرة أبداً، بل بداية لكل السنوات الجميلة التي سنعيشها معاً.</p>
+      <p>كل عام وأنتِ حبيبتي، ونعمة أحمد الله عليها دائماً.</p>
+      <p class="english">You are my today, my tomorrow, and my forever. ❤️</p>
+      <div class="signature">With all my love,<br><strong>Yours, always ♡</strong></div>
+      <div class="divider"><span>♥</span></div>
+    </section>
+    <div class="music-row">
+      <button id="musicButton" class="music-button" aria-label="تشغيل الموسيقى">♫</button>
+      <span id="musicLabel">اضغطي هنا لتشغيل الموسيقى</span>
+    </div>
+    <audio id="bgMusic" loop preload="none">
+      <source src="/assets/soft-romantic-instrumental.mp3" type="audio/mpeg">
+    </audio>
+    <footer>Made with love, just for you · 2027</footer>
+  </main>
+  <script src="/script.js"></script>
+</body>
+</html>
